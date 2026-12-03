@@ -477,7 +477,7 @@
       ctx.textBaseline = "middle";
       ctx.font = "700 22px 'JetBrains Mono', monospace";
       ctx.fillStyle = "#141413";
-      ctx.fillText(opts.value || "1,014", cx, cy - 8);
+      ctx.fillText(opts.value || "10,140", cx, cy - 8);
       ctx.font = "600 11px 'Manrope', sans-serif";
       ctx.fillStyle = "#8a867e";
       ctx.fillText(opts.label || "Patients", cx, cy + 14);
@@ -653,7 +653,7 @@
       });
     } else {
       const totalEl = document.getElementById("snap-total-records");
-      const totalText = totalEl ? totalEl.textContent : "1,014";
+      const totalText = totalEl ? totalEl.textContent : "10,140";
 
       landingChartInstance = new Chart(ctx, {
         type: "doughnut",
@@ -661,7 +661,7 @@
           labels: ["Low Risk", "Mid Risk", "High Risk"],
           datasets: [
             {
-              data: [406, 336, 272],
+              data: [4060, 3360, 2720],
               backgroundColor: ["#15803d", "#b45309", "#b91c1c"],
               borderColor: "#ffffff",
               borderWidth: 3,
@@ -694,7 +694,7 @@
               ...getTooltipStyle(),
               callbacks: {
                 label: (c) => {
-                  const pct = ((c.parsed / 1014) * 100).toFixed(1);
+                  const pct = ((c.parsed / 10140) * 100).toFixed(1);
                   return ` ${c.label}: ${c.parsed} patients (${pct}%)`;
                 }
               }
