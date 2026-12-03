@@ -1,0 +1,4 @@
+Engine,Version,ExecutionMode,Workload,InputRows,OutputRows,ColdStartTimeSec,WarmRunTimeSec,AvgRuntimeSec,ThroughputRowsSec,Correctness,Status
+Apache Spark,3.5.7,In-Memory DAG (DataFrame/MLlib),Parquet Scan + GroupBy + Multi-column Statistical Aggregates,1014,3,9.563,0.838,5.2,1210.1,PASS,SUCCESS
+Apache Hive,4.1.0,HiveServer2 (MapReduce Local / Embedded Derby Metastore),SQL Query (GROUP BY + COUNT + Multi-column AVG),1014,3,8.519,7.244,7.881,140.0,PASS,SUCCESS
+Apache Pig,0.17.0,Pig Latin on Hadoop MapReduce (Local Mode),CSV ETL (Header Filter + Type Cast + Range Filter + GroupBy + Aggregates),1014,3,6.61,7.931,7.27,127.9,PASS,SUCCESS

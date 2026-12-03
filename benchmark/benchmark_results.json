@@ -1,0 +1,91 @@
+{
+  "benchmark_metadata": {
+    "title": "Big Data Health Analytics Comparative Benchmark",
+    "timestamp": "2026-10-09T22:38:28.284540",
+    "hardware": {
+      "cpu_cores": 4,
+      "ram_total": "11 GB",
+      "os": "Ubuntu 24.04 LTS (x86_64, Linux Kernel 7.0)"
+    },
+    "versions": {
+      "hadoop": "3.4.3",
+      "spark": "3.5.7",
+      "hive": "4.1.0",
+      "pig": "0.17.0",
+      "java_hadoop_spark": "OpenJDK 11.0.32.1",
+      "java_hive": "Adoptium JDK 17.0.20.1"
+    },
+    "dataset_info": {
+      "name": "UCI Maternal Health Risk Dataset",
+      "total_rows": 1014,
+      "classes": {
+        "low risk": 406,
+        "mid risk": 336,
+        "high risk": 272
+      }
+    }
+  },
+  "engines": [
+    {
+      "engine": "Apache Spark",
+      "version": "3.5.7",
+      "execution_mode": "In-Memory DAG (DataFrame/MLlib)",
+      "workload": "Parquet Scan + GroupBy + Multi-column Statistical Aggregates",
+      "input_dataset": "HDFS Parquet (/health-analytics/processed/maternal_health_risk)",
+      "input_rows": 1014,
+      "output_rows": 3,
+      "output_correctness": true,
+      "cold_start_time_sec": 9.563,
+      "warm_run_time_sec": 0.838,
+      "session_init_time_sec": 6.664,
+      "avg_runtime_sec": 5.2,
+      "throughput_rows_per_sec": 1210.1,
+      "counts": {
+        "low risk": 406,
+        "mid risk": 336,
+        "high risk": 272
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "engine": "Apache Hive",
+      "version": "4.1.0",
+      "execution_mode": "HiveServer2 (MapReduce Local / Embedded Derby Metastore)",
+      "workload": "SQL Query (GROUP BY + COUNT + Multi-column AVG)",
+      "input_dataset": "HDFS Parquet Table (maternal_health_risk_parquet)",
+      "input_rows": 1014,
+      "output_rows": 3,
+      "output_correctness": true,
+      "cold_start_time_sec": 8.519,
+      "warm_run_time_sec": 7.244,
+      "avg_runtime_sec": 7.881,
+      "throughput_rows_per_sec": 140.0,
+      "counts": {
+        "high risk": 272,
+        "low risk": 406,
+        "mid risk": 336
+      },
+      "status": "SUCCESS"
+    },
+    {
+      "engine": "Apache Pig",
+      "version": "0.17.0",
+      "execution_mode": "Pig Latin on Hadoop MapReduce (Local Mode)",
+      "workload": "CSV ETL (Header Filter + Type Cast + Range Filter + GroupBy + Aggregates)",
+      "input_dataset": "HDFS Raw CSV (/health-analytics/raw/maternal_health_risk.csv)",
+      "input_rows": 1014,
+      "output_rows": 3,
+      "output_correctness": true,
+      "cold_start_time_sec": 6.61,
+      "warm_run_time_sec": 7.931,
+      "avg_runtime_sec": 7.27,
+      "throughput_rows_per_sec": 127.9,
+      "counts": {
+        "low risk": 406,
+        "mid risk": 336,
+        "high risk": 272
+      },
+      "status": "SUCCESS"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Runtime logs, PIDs, and backups
+*.log
+*.out
+*.pid
+*.bak
+spark/training_log.txt
+
+# Hive / Derby / Spark local runtime artifacts
+metastore_db/
+derby.log
+spark-warehouse/
+spark-events/
+*.jhist
+
+# Hadoop / HDFS local storage directories (if created locally)
+hdfs/
+hadoop_data/
+namenode/
+datanode/
+
+# Generated / large local data & model artifacts (stored in HDFS in deployment)
+data/processed/*
+!data/processed/.gitkeep
+models/
+*.model/
